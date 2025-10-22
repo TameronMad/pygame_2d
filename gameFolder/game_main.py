@@ -1,3 +1,13 @@
+
+
+Skip to content
+Using Gmail with screen readers
+Conversations
+44% of 15 GB used
+Terms · Privacy · Program Policies
+Last account activity: 1 minute ago
+Details
+
 import pygame
 from sys import exit
 
@@ -12,12 +22,12 @@ class Player(pygame.sprite.Sprite):
         
 
         #Player Animation Frames
-        player_walk1 = pygame.image.load('pygame_2d/gameFolder/graphics/spaceman/frame1.png').convert_alpha()
-        player_walk2 = pygame.image.load('pygame_2d/gameFolder/graphics/spaceman/frame2.png').convert_alpha()
-        player_walk3 = pygame.image.load('pygame_2d/gameFolder/graphics/spaceman/frame3.png').convert_alpha()
-        player_walk4 = pygame.image.load('pygame_2d/gameFolder/graphics/spaceman/frame4.png').convert_alpha()
-        player_walk5 = pygame.image.load('pygame_2d/gameFolder/graphics/spaceman/frame5.png').convert_alpha()
-        player_jump = pygame.image.load('pygame_2d/gameFolder/graphics/spaceman/jump3.png').convert_alpha()
+        player_walk1 = pygame.image.load('graphics/spaceman/frame1.png').convert_alpha()
+        player_walk2 = pygame.image.load('graphics/spaceman/frame2.png').convert_alpha()
+        player_walk3 = pygame.image.load('graphics/spaceman/frame3.png').convert_alpha()
+        player_walk4 = pygame.image.load('graphics/spaceman/frame4.png').convert_alpha()
+        player_walk5 = pygame.image.load('graphics/spaceman/frame5.png').convert_alpha()
+        player_jump = pygame.image.load('graphics/spaceman/jump3.png').convert_alpha()
 
         self.player_walk_frames = [player_walk1,player_walk2, player_walk3, player_walk4, player_walk5]
         self.player_jump = player_jump
@@ -33,7 +43,7 @@ class Player(pygame.sprite.Sprite):
         self.player_health = 100
         
 #
-        self.jump_sound = pygame.mixer.Sound('pygame_2d/gameFolder/sound/jump_sound.mp3')
+        self.jump_sound = pygame.mixer.Sound('sound/jump_sound.mp3')
         self.jump_sound.set_volume(0.3)
 
     def playerInput(self):
@@ -122,12 +132,12 @@ class Bullet(pygame.sprite.Sprite):
         
         if (player.facing_right):
             self.velocity = 15
-            self.image = pygame.transform.scale(pygame.image.load('pygame_2d/gameFolder/graphics/bullet.png').convert_alpha(),(30,14))
+            self.image = pygame.transform.scale(pygame.image.load('graphics/bullet.png').convert_alpha(),(30,14))
 
 #Flips bullet to march player direction
         else:
             self.velocity = -15
-            self.image = pygame.transform.scale(pygame.transform.flip(pygame.image.load('pygame_2d/gameFolder/graphics/bullet.png').convert_alpha(),True,False),(30,14))
+            self.image = pygame.transform.scale(pygame.transform.flip(pygame.image.load('ffgraphics/bullet.png').convert_alpha(),True,False),(30,14))
 
         self.rect = self.image.get_rect(center = (x,y))
         self.starting_x = x
@@ -165,30 +175,30 @@ class Enemy(pygame.sprite.Sprite):
         super().__init__()
 
 #Enemy Walk frames 
-        alien_frame1 = pygame.image.load('pygame_2d/gameFolder/graphics/Enemy/troll_Idle.png').convert_alpha()
-        alien_walk1 = pygame.image.load('pygame_2d/gameFolder/graphics/Enemy/troll_walk0.png').convert_alpha()
-        alien_walk2 = pygame.image.load('pygame_2d/gameFolder/graphics/Enemy/troll_walk1.png').convert_alpha()
-        alien_walk3 = pygame.image.load('pygame_2d/gameFolder/graphics/Enemy/troll_walk2.png').convert_alpha()
-        alien_walk4 = pygame.image.load('pygame_2d/gameFolder/graphics/Enemy/troll_walk3.png').convert_alpha()
-        alien_walk5 = pygame.image.load('pygame_2d/gameFolder/graphics/Enemy/troll_walk4.png').convert_alpha()
-        alien_walk6 = pygame.image.load('pygame_2d/gameFolder/graphics/Enemy/troll_walk5.png').convert_alpha()
-        alien_walk7 = pygame.image.load('pygame_2d/gameFolder/graphics/Enemy/troll_walk6.png').convert_alpha()
-        alien_walk8 = pygame.image.load('pygame_2d/gameFolder/graphics/Enemy/troll_walk7.png').convert_alpha()
-        alien_walk9 = pygame.image.load('pygame_2d/gameFolder/graphics/Enemy/troll_walk8.png').convert_alpha()
-        alien_walk10 = pygame.image.load('pygame_2d/gameFolder/graphics/Enemy/troll_walk9.png').convert_alpha()
+        alien_frame1 = pygame.image.load('graphics/Enemy/troll_Idle.png').convert_alpha()
+        alien_walk1 = pygame.image.load('graphics/Enemy/troll_walk0.png').convert_alpha()
+        alien_walk2 = pygame.image.load('graphics/Enemy/troll_walk1.png').convert_alpha()
+        alien_walk3 = pygame.image.load('graphics/Enemy/troll_walk2.png').convert_alpha()
+        alien_walk4 = pygame.image.load('graphics/Enemy/troll_walk3.png').convert_alpha()
+        alien_walk5 = pygame.image.load('graphics/Enemy/troll_walk4.png').convert_alpha()
+        alien_walk6 = pygame.image.load('graphics/Enemy/troll_walk5.png').convert_alpha()
+        alien_walk7 = pygame.image.load('graphics/Enemy/troll_walk6.png').convert_alpha()
+        alien_walk8 = pygame.image.load('graphics/Enemy/troll_walk7.png').convert_alpha()
+        alien_walk9 = pygame.image.load('graphics/Enemy/troll_walk8.png').convert_alpha()
+        alien_walk10 = pygame.image.load('graphics/Enemy/troll_walk9.png').convert_alpha()
 
 
 #Enemy attack frames
-        alien_attack1 = pygame.image.load('pygame_2d/gameFolder/graphics/Enemy/troll_attack/troll_attack1.png').convert_alpha()
-        alien_attack2 = pygame.image.load('pygame_2d/gameFolder/graphics/Enemy/troll_attack/troll_attack2.png').convert_alpha()
-        alien_attack3 = pygame.image.load('pygame_2d/gameFolder/graphics/Enemy/troll_attack/troll_attack3.png').convert_alpha()
-        alien_attack4 = pygame.image.load('pygame_2d/gameFolder/graphics/Enemy/troll_attack/troll_attack4.png').convert_alpha()
-        alien_attack5 = pygame.image.load('pygame_2d/gameFolder/graphics/Enemy/troll_attack/troll_attack5.png').convert_alpha()
-        alien_attack6 = pygame.image.load('pygame_2d/gameFolder/graphics/Enemy/troll_attack/troll_attack6.png').convert_alpha()
-        alien_attack7 = pygame.image.load('pygame_2d/gameFolder/graphics/Enemy/troll_attack/troll_attack7.png').convert_alpha()
-        alien_attack8 = pygame.image.load('pygame_2d/gameFolder/graphics/Enemy/troll_attack/troll_attack8.png').convert_alpha()
-        alien_attack9 = pygame.image.load('pygame_2d/gameFolder/graphics/Enemy/troll_attack/troll_attack9.png').convert_alpha()
-        alien_attack10 = pygame.image.load('pygame_2d/gameFolder/graphics/Enemy/troll_attack/troll_attack10.png').convert_alpha()
+        alien_attack1 = pygame.image.load('graphics/Enemy/troll_attack/troll_attack1.png').convert_alpha()
+        alien_attack2 = pygame.image.load('graphics/Enemy/troll_attack/troll_attack2.png').convert_alpha()
+        alien_attack3 = pygame.image.load('graphics/Enemy/troll_attack/troll_attack3.png').convert_alpha()
+        alien_attack4 = pygame.image.load('graphics/Enemy/troll_attack/troll_attack4.png').convert_alpha()
+        alien_attack5 = pygame.image.load('graphics/Enemy/troll_attack/troll_attack5.png').convert_alpha()
+        alien_attack6 = pygame.image.load('graphics/Enemy/troll_attack/troll_attack6.png').convert_alpha()
+        alien_attack7 = pygame.image.load('graphics/Enemy/troll_attack/troll_attack7.png').convert_alpha()
+        alien_attack8 = pygame.image.load('graphics/Enemy/troll_attack/troll_attack8.png').convert_alpha()
+        alien_attack9 = pygame.image.load('graphics/Enemy/troll_attack/troll_attack9.png').convert_alpha()
+        alien_attack10 = pygame.image.load('graphics/Enemy/troll_attack/troll_attack10.png').convert_alpha()
 
 
 
@@ -208,7 +218,7 @@ class Enemy(pygame.sprite.Sprite):
         self.player_group = player_group
         self.health = 500
         self.attack_distance = 80
-        self.orc_sound = pygame.mixer.Sound('pygame_2d/gameFolder/sound/orc_sound.wav')
+        self.orc_sound = pygame.mixer.Sound('sound/orc_sound.wav')
         self.orc_sound.set_volume(.3)
 
 
@@ -268,11 +278,11 @@ def gameStart(game_active,game_start):
 
 
 
-    space_surf = pygame.image.load('pygame_2d/gameFolder/graphics/Game Screen/space_back.jpg')
+    space_surf = pygame.image.load('graphics/Game Screen/space_back.jpg')
     space_surf = pygame.transform.smoothscale(space_surf, (1000,600))
     space_rect = space_surf.get_rect(midbottom = (400,300))
 
-    font = pygame.font.Font('pygame_2d/gameFolder/graphics/Fonts/UltronRegular-ARwBM.ttf', 50)
+    font = pygame.font.Font('graphics/Fonts/UltronRegular-ARwBM.ttf', 50)
     gameStart_text = font.render('Press G To Start', True, 'Red')
     gameStart_rect = gameStart_text.get_rect(midbottom = (400,350))
 
@@ -297,12 +307,12 @@ def gameStart(game_active,game_start):
 #Game Over screen
 def gameOver(game_active, game_start):
 
-    gameOver_surf = pygame.image.load('pygame_2d/gameFolder/graphics/Game Screen/game_over.jpg')
+    gameOver_surf = pygame.image.load('graphics/Game Screen/game_over.jpg')
     gameOver_rect = gameOver_surf.get_rect(midbottom = (400,300))
 
     window.fill('Black')
     window.blit(gameOver_surf,gameOver_rect)
-    font = pygame.font.Font('pygame_2d/gameFolder/graphics/Fonts/UltronRegular-ARwBM.ttf', 60)
+    font = pygame.font.Font('graphics/Fonts/UltronRegular-ARwBM.ttf', 60)
     gameOver_text = font.render('Press R to Restart', True, 'Red')
     gameOver_rect = gameOver_text.get_rect(midbottom = (400,350))
 
@@ -326,8 +336,8 @@ def gameOver(game_active, game_start):
 #Game Win Screen
 def gameWin():
     global game_active, game_start,game_Win
-    font = pygame.font.Font('pygame_2d/gameFolder/graphics/Fonts/UltronRegular-ARwBM.ttf', 60)
-    winScreen_surf = pygame.image.load('pygame_2d/gameFolder/graphics/Game Screen/winScreen.jpg')
+    font = pygame.font.Font('graphics/Fonts/UltronRegular-ARwBM.ttf', 60)
+    winScreen_surf = pygame.image.load('graphics/Game Screen/winScreen.jpg')
     winScreen_rect = winScreen_surf.get_rect(midbottom = (400,400))
 
     window.fill('Black')
@@ -343,15 +353,17 @@ pygame.display.set_caption('Lost Eden')
 clock=pygame.time.Clock()
 
 #Game SFX
-pygame.mixer.music.load('pygame_2d/gameFolder/sound/Zambolino - Go On (freetouse.com).mp3')
+#pygame.mixer.music.load('pygame_2d/gameFolder/sound/Zambolino - Go On (freetouse.com).mp3')
+pygame.mixer.music.load('sound/Zambolino - Go On (freetouse.com).mp3')
+
 pygame.mixer.music.set_volume(0.3)
 pygame.mixer.music.play()
-gun_sound = pygame.mixer.Sound('pygame_2d/gameFolder/sound/gun_sound (cut).mp3')
+gun_sound = pygame.mixer.Sound('sound/gun_sound (cut).mp3')
 
 
 
 #Environment Terrain
-forest_surface = pygame.image.load('pygame_2d/gameFolder/graphics/alienPlanet.png').convert_alpha()
+forest_surface = pygame.image.load('graphics/alienPlanet.png').convert_alpha()
 forest_rect = forest_surface.get_rect(midbottom = (800,400))
 
 
@@ -441,3 +453,5 @@ while True:
     clock.tick(60)
 
 
+game_main.py
+Displaying game_main.py.
