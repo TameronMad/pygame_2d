@@ -453,5 +453,3 @@ while True:
     clock.tick(60)
 
 
-game_main.py
-Displaying game_main.py.
