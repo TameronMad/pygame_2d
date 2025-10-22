@@ -1,13 +1,3 @@
-
-
-Skip to content
-Using Gmail with screen readers
-Conversations
-44% of 15 GB used
-Terms · Privacy · Program Policies
-Last account activity: 1 minute ago
-Details
-
 import pygame
 from sys import exit
 
@@ -39,7 +29,7 @@ class Player(pygame.sprite.Sprite):
         self.player_moving = False
         self.facing_right = True
 
-        self.bullet_group = bullet_group
+        self.bullet_group = bullet_group        
         self.player_health = 100
         
 #
