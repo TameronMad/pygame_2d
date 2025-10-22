@@ -3,7 +3,6 @@ from sys import exit
 
 
 
-
 class Player(pygame.sprite.Sprite):
     def __init__(self, bullet_group):
         super().__init__()
